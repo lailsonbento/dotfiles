@@ -20,7 +20,7 @@
 * **ALWAYS** branch off the default branch for new work. never commit directly to main/master.
 * **STOP and confirm** before committing, pushing, or creating/updating PRs. do not assume prior approval continues to apply.
 * prefer `gh` CLI for PRs and issues. if WebFetch fails on a GitHub URL, use `gh` instead (likely a private repo).
-* when reading dependency source, check `~/repos/<repo_name>` before cloning or fetching from the web.
+* when reading dependency source, check `~/Workspace/<repo_name>` before cloning or fetching from the web.
 * use short sentences and bullet points in PR/issue descriptions — no markdown headers unless asked.
 * do not list files changed in a PR; the diff already shows that.
 * PRs should follow this structure:

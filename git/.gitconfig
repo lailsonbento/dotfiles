@@ -1,0 +1,29 @@
+[user]
+    name = Lailson Bento
+    email = "bentolailson.dev@gmail.com"
+    signingkey = ~/.ssh/id_ed25519.pub
+
+[gpg]
+  format = ssh
+
+[core]
+  hooksPath = ~/.githooks
+
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+
+[commit]
+  gpgsign = true
+
+[tag]
+  gpgsign = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[init]
+    defaultBranch = main

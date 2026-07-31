@@ -113,8 +113,18 @@ if ! command -v mise >/dev/null 2>&1; then
   exit 1
 fi
 
-stow --dir="$ROOT_DIR" --target="$HOME" --adopt --restow opencode agents mise git
-mise use -g ast-grep
-mise install
-ensure_ssh_signing
+
 configure_bash_shell
+ensure_ssh_signing
+
+mise install
+rtk init -g --opencode
+rtk init -g --codex
+
+cd agents/
+npx skills experimental_install
+cd ../
+
+
+stow --dir="$ROOT_DIR" --target="$HOME" --adopt --restow opencode agents mise git
+

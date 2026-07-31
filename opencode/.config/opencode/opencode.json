@@ -3,7 +3,8 @@
   "lsp": false,
   "autoupdate": true,
   "plugin": [
-    "@tarquinen/opencode-dcp@latest"
+    "@tarquinen/opencode-dcp@latest",
+    "caveman-opencode-plugin"
   ],
   "instructions": ["{env:HOME}/.config/opencode/INSTRUCTIONS.md"],
   "mcp": {
@@ -60,7 +61,6 @@
     },
     "bash": {
       "*": "ask",
-      // Git
       "git status *": "allow",
       "git diff *": "allow",
       "git log *": "allow",
@@ -90,7 +90,6 @@
       "find *": "allow",
       "rg *": "allow",
       "grep *": "allow",
-      // Text processing
       "sort *": "allow",
       "uniq *": "allow",
       "wc *": "allow",
@@ -104,7 +103,6 @@
       "comm *": "allow",
       "paste *": "allow",
       "column *": "allow",
-      // System info
       "which *": "allow",
       "type *": "allow",
       "file *": "allow",
@@ -145,14 +143,12 @@
       "gh search *": "allow",
       "gh status": "allow",
       "gh status *": "allow",
-      // GitHub Actions (read-only)
       "gh run list *": "allow",
       "gh run view *": "allow",
       "gh run watch *": "allow",
       "gh workflow list *": "allow",
       "gh workflow view *": "allow",
       "gh cache list *": "allow",
-      // Releases, gists, labels (read-only)
       "gh release list *": "allow",
       "gh release view *": "allow",
       "gh gist list *": "allow",
@@ -160,7 +156,6 @@
       "gh label list *": "allow",
       "gh ruleset list *": "allow",
       "gh ruleset view *": "allow",
-      // Write operations
       "gh pr create *": "allow",
       "gh pr merge *": "ask",
       "gh pr close *": "ask",
@@ -173,7 +168,6 @@
       "lsof *": "allow",
       "kill *": "ask",
       "wrangler *": "allow",
-      // Additional commands based on install.sh CLI utilities
       "jq *": "allow",
       "bat *": "allow",
       "fd *": "allow",
@@ -198,7 +192,6 @@
       "cmake *": "allow",
       "shellcheck *": "allow",
       "jj *": "allow",
-      // glab (GitLab CLI) - mirror gh patterns
       "glab mr list *": "allow",
       "glab mr view *": "allow",
       "glab mr diff *": "allow",
@@ -230,20 +223,16 @@
       "yarn *": "allow",
       "wrk *": "allow",
       "try *": "allow",
-      // Docker
       "docker *": "allow",
       "docker-compose *": "allow",
-      // macOS utilities
       "brew *": "allow",
       "open *": "allow",
       "pbcopy": "allow",
       "pbpaste": "allow",
       "source *": "allow",
-      // Ruby toolchain
       "rbenv *": "allow",
       "gem *": "allow",
       "bundle *": "allow",
-      // Shell
       "omz *": "allow"
     }
   }

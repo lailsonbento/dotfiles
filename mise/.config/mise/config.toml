@@ -1,11 +1,12 @@
 [tools]
-"github:anomalyco/opencode" = "latest"
-"github:openai/codex" = "latest"
 java = "latest"
 maven = "latest"
 node = "latest"
 ast-grep = "latest"
+rtk = "latest"
+codex = "latest"
+claude = "latest"
+opencode = "latest"
 
 [settings]
 trusted_config_paths = ["~/.config/mise", "~/Workspace/**"]
-

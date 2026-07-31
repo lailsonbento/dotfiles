@@ -38,6 +38,28 @@
         "ORACLE_PASSWORD": "{env:ORACLE_PASSWORD}",
         "ORACLE_USE_OCI": "false"
       }
+    },
+    "postgres": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "mise", "exec", "node@25", "--",
+        "npx",
+        "-y",
+        "@toolbox-sdk/server",
+        "--prebuilt=postgres",
+        "--stdio",
+        "--address", "0.0.0.0",
+        "--allowed-hosts", "localhost",
+        "--allowed-origins", "localhost"
+      ],
+      "env": {
+        "POSTGRES_HOST": "{env:POSTGRES_HOST}",
+        "POSTGRES_PORT": "{env:POSTGRES_PORT}",
+        "POSTGRES_DATABASE": "{env:POSTGRES_DATABASE}",
+        "POSTGRES_USER": "{env:POSTGRES_USER}",
+        "POSTGRES_PASSWORD": "{env:POSTGRES_PASSWORD}"
+      }
     }
   },
   "permission": {

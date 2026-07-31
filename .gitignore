@@ -1,3 +1,6 @@
-id_ed25519
-id_ed25519.pub
-allowed_signers
+git/.ssh/
+
+agents/.agents/skills
+
+# whitelist local skills
+!agents/.agents/skills/spring-transactional-rules/

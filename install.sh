@@ -29,32 +29,6 @@ append_if_missing() {
   fi
 }
 
-ensure_ssh_signing() {
-  local ssh_dir="$HOME/.ssh"
-  local private_key="$ssh_dir/id_ed25519"
-  local public_key="$private_key.pub"
-  local allowed_signers="$ssh_dir/allowed_signers"
-  local signing_email="bentolailson.dev@gmail.com"
-
-  mkdir -p "$ssh_dir"
-  chmod 700 "$ssh_dir"
-
-  if [[ ! -f "$private_key" ]]; then
-    ssh-keygen -t ed25519 -f "$private_key" -N "" -C "$signing_email"
-  fi
-
-  touch "$allowed_signers"
-  chmod 600 "$allowed_signers"
-
-  if [[ -f "$public_key" ]]; then
-    local public_key_value
-    public_key_value="$(cat "$public_key")"
-    if ! grep -qxF "$signing_email $public_key_value" "$allowed_signers"; then
-      echo "$signing_email $public_key_value" >> "$allowed_signers"
-    fi
-  fi
-}
-
 install_system_deps() {
   case "$os_id" in
     ubuntu|debian)
@@ -113,9 +87,7 @@ if ! command -v mise >/dev/null 2>&1; then
   exit 1
 fi
 
-
 configure_bash_shell
-ensure_ssh_signing
 
 mise install
 rtk init -g --opencode

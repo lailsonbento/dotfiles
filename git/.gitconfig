@@ -1,6 +1,6 @@
 [user]
     name = Lailson Bento
-    email = "bentolailson.dev@gmail.com"
+    email = "lailsonalves95@gmail.com"
     signingkey = ~/.ssh/id_ed25519.pub
 
 [gpg]
@@ -19,11 +19,11 @@
   gpgsign = true
 
 [push]
-    default = simple
-    autoSetupRemote = true
+  default = simple
+  autoSetupRemote = true
 
 [fetch]
-    prune = true
+  prune = true
 
 [init]
-    defaultBranch = main
+  defaultBranch = main

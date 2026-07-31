@@ -1,8 +1,4 @@
-id_ed25519
-id_ed25519.pub
-allowed_signers
-
-agents/.agents/skills
+agents/.agents/skills/*
 
 # whitelist local skills
 !agents/.agents/skills/spring-transactional-rules/

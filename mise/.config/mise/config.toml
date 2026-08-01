@@ -7,6 +7,7 @@ rtk = "latest"
 codex = "latest"
 claude = "latest"
 opencode = "latest"
+gh = "latest"
 
 [settings]
 trusted_config_paths = ["~/.config/mise", "~/Workspace/**"]

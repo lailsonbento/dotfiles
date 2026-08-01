@@ -41,9 +41,21 @@ install_system_deps() {
   esac
 }
 
-configure_bash_shell() {
-  append_if_missing "$HOME/.bashrc" 'eval "$(mise activate bash)"'
+configure_bash_profile() {
+  append_if_missing "$HOME/.bash_profile" '[[ -f ~/.bashrc ]] && . ~/.bashrc'
   append_if_missing "$HOME/.bash_profile" 'eval "$(mise activate bash --shims)"'
+}
+
+backup_stow_targets() {
+  local target backup
+
+  for target in "$HOME/.bashrc" "$HOME/.ssh/config"; do
+    if [[ -f "$target" && ! -L "$target" ]]; then
+      backup="${target}.backup.$(date +%Y%m%d%H%M%S)"
+      mv "$target" "$backup"
+      printf 'Backed up %s to %s\n' "$target" "$backup"
+    fi
+  done
 }
 
 install_stow() {
@@ -87,16 +99,13 @@ if ! command -v mise >/dev/null 2>&1; then
   exit 1
 fi
 
-configure_bash_shell
+configure_bash_profile
+backup_stow_targets
+
+stow --dir="$ROOT_DIR" --target="$HOME" --adopt --restow opencode agents mise git bash ssh
 
 mise install
-rtk init -g --opencode
-rtk init -g --codex
+mise exec -- rtk init -g --opencode
+mise exec -- rtk init -g --codex
 
-cd agents/
-npx skills experimental_install
-cd ../
-
-
-stow --dir="$ROOT_DIR" --target="$HOME" --adopt --restow opencode agents mise git
-
+(cd "$ROOT_DIR/agents" && mise exec -- npx skills experimental_install)

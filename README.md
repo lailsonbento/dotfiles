@@ -8,6 +8,8 @@ Minha configuracao pessoal baseada em `elithrar/dotfiles`, organizada com GNU St
 - `agents` -> `~/.agents/skills`
 - `mise` -> `~/.config/mise/config.toml`
 - `git` -> `~/.gitconfig`
+- `bash` -> `~/.bashrc`
+- `ssh` -> `~/.ssh/config`
 
 ## Install
 
@@ -24,4 +26,3 @@ Add signing key to commits:
 # After running install.sh, add your key with:
 #   echo "lailsonalves95@gmail.com $(cat ~/.ssh/id_ed25519.pub)" >> ~/.ssh/allowed_signers
 ```
-
